@@ -2,6 +2,17 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What light can hide | Thermal light</title>
 <meta name="description" content="Explore a Lean-verified theorem about thermal spectra and see how a tiny hot source can change a spectrum while two detector readings stay fixed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%2310333c%22%2F%3E%3Cpath%20d%3D%22M4%2037Q12%2036%2017%2017C24%20-6%2028%2036%2044%2037%22%20fill%3D%22none%22%20stroke%3D%22%23a3eee0%22%20stroke-width%3D%223.6%22%2F%3E%3Cpath%20d%3D%22M4%2037Q18%2034%2031%2023Q39%2018%2044%2028%22%20fill%3D%22none%22%20stroke%3D%22%23ffb365%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://jamez243.github.io/thermal-light/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jamez243.github.io/thermal-light/">
+<meta property="og:title" content="What light can hide">
+<meta property="og:description" content="Two spectra, the same detector readings. Try the interactive example and review the mathematics behind what finite bands can miss.">
+<meta property="og:image" content="https://jamez243.github.io/thermal-light/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two simulated blackbody blends give the same readings in both detector bands, but a hot source increases the fourth moment by a factor of 52.91.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e2d36">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#142e36;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
@@ -45,11 +56,11 @@ h1{margin-top:23px}.lede{max-width:880px;margin-bottom:19px}.result{display:grid
 <body><main>
 <header><span class="brand"><svg width="42" height="27" viewBox="0 0 46 28" aria-hidden="true"><rect x="10" y="2" width="7" height="24" fill="#9fd7cd"/><rect x="24" y="2" width="6" height="24" fill="#9fd7cd"/><path d="M1 24 Q10 22 15 10 C24 -6 24 22 45 24" stroke="#145562" fill="none" stroke-width="2.5"/><path d="M1 24 Q12 23 21 20 T34 13 Q40 8 45 17" stroke="#be5412" fill="none" stroke-width="2.3"/></svg> Thermal light</span><nav><a href="#example">Try it</a><a href="#proof">Theorem</a><a href="https://github.com/jamez243/thermal-light">GitHub ↗</a></nav></header>
 <h1>What light can hide</h1>
-<p class="lede">Even perfect readings in a finite set of frequency bands can leave room for two very different mathematical descriptions of the same observations.</p>
+<p class="lede">A detector measures light in selected ranges of frequencies, called bands. Even if each reading is perfect, very different spectra can fit the data.</p>
 <div class="result"><div><span class="small">Theorem for infinitely many temperatures</span>
-<p>Imagine a blend of light from infinitely many temperatures. Tiny changes to each source’s share can leave every chosen band reading exactly the same. In one blend, all the normalized moments are fractions of whole numbers. In another, the moments beyond the two fixed by normalization satisfy no nontrivial polynomial relation with rational coefficients.</p>
+<p>Imagine light from a mixture of blackbodies at infinitely many temperatures. Tiny changes to the mix can leave every chosen band reading exactly the same, yet change a whole sequence of numbers that summarize the spectrum. These numbers are called normalized moments. In one mix, they are all fractions of whole numbers. In another, every moment except the two fixed by definition is transcendental, and together those moments are algebraically independent.</p>
 <a href="#proof">Read the exact conditions ↓</a></div>
-<div class="status"><span class="small">Research draft · 17 Dec 2026</span><p>Checked in Lean with AI assistance.<br> Independent review is open.</p><a href="https://github.com/jamez243/thermal-light/issues/1">Challenge the result ↗</a></div></div>
+<div class="status"><span class="small">Research draft · 17 Dec 2026</span><p>AI-assisted research checked in Lean.<br> Independent review is open.</p><a href="https://github.com/jamez243/thermal-light/issues/1">Challenge the result ↗</a></div></div>
 <section id="example"><h2>A separate simulation with seven sources</h2><h3>Two bands, one hidden peak</h3>
 <p class="intro">Move the slider to change how much energy comes from the hottest source. Compare the two bands with the fourth moment, a measure that emphasizes high frequencies across the whole spectrum.</p></section>
 <div class="lab">
@@ -90,7 +101,7 @@ h1{margin-top:23px}.lede{max-width:880px;margin-bottom:19px}.result{display:grid
 <p>The human contributor framed the questions, directed the work and requested verification. OpenAI’s ChatGPT and Codex proposed the results, developed the proofs, wrote the code, ran the checks, searched for prior work and drafted these explanations. Independent review of the model, originality and interpretation is welcome.</p>
 <p><a href="https://github.com/jamez243/thermal-light#reproduce-the-checks">Reproduce the checks on GitHub ↗</a></p></details></section>
 <div class="review"><h3>Can you challenge this result?</h3><p>Mathematicians, do you know an earlier theorem that gives both reweightings? Astrophysicists, how would real filter responses change the conclusion? Lean users, do the formal definitions capture the intended measurements?</p><a class="button" href="https://github.com/jamez243/thermal-light/issues/1">Join the review on GitHub ↗</a></div>
-<footer><span>Thermal light &nbsp; · &nbsp; AI-assisted research &nbsp; · &nbsp; No claim of priority</span><span>Related observations &nbsp; <a href="https://arxiv.org/abs/2208.13674">Arcavi (2022)</a></span></footer>
+<footer><span>Thermal light &nbsp; · &nbsp; AI-assisted research &nbsp; · &nbsp; No claim of priority</span><span>Related research &nbsp; <a href="https://arxiv.org/abs/2208.13674">Arcavi (2022)</a></span></footer>
 </main><script>
 "use strict";
 const el=id=>document.getElementById(id), chart=el("chart"), g=chart.getContext("2d");
