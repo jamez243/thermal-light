@@ -1,0 +1,8 @@
+.lake/
+__pycache__/
+*.pyc
+*.ndjson
+*.ndjson.zst
+.env
+.env.*
+.DS_Store

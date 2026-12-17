@@ -1,0 +1,108 @@
+def ThermalLight.OddZetaIndependence : Prop :=
+AlgebraicIndependent ↥(algebraicClosure ℚ ℂ) fun x =>
+  match x with
+  | none => ↑Real.pi
+  | some n => riemannZeta (2 * ↑n + 3)
+structure ThermalLight.Blend (n : ℕ) : Type
+number of parameters: 1
+fields:
+  ThermalLight.Blend.w : Fin (n + 1) → ℝ
+  ThermalLight.Blend.t : Fin (n + 1) → ℝ
+  ThermalLight.Blend.wpos : ∀ (i : Fin (n + 1)), 0 < self.w i
+  ThermalLight.Blend.tpos : ∀ (i : Fin (n + 1)), 0 < self.t i
+  ThermalLight.Blend.mass : ∑ i, self.w i = 1
+  ThermalLight.Blend.rms : ∑ i, self.w i * self.t i ^ 2 = 1
+constructor:
+  ThermalLight.Blend.mk {n : ℕ} (w t : Fin (n + 1) → ℝ) (wpos : ∀ (i : Fin (n + 1)), 0 < w i)
+    (tpos : ∀ (i : Fin (n + 1)), 0 < t i) (mass : ∑ i, w i = 1) (rms : ∑ i, w i * t i ^ 2 = 1) : Blend n
+def ThermalLight.Blend.moment : {n : ℕ} → Blend n → ℕ → ℂ :=
+fun {n} b j => ↑(Blend.scale j) * ↑(b.factor j) * riemannZeta (↑j + 4) / ↑Real.pi ^ (j + 4)
+def ThermalLight.Blend.scale : ℕ → ℝ :=
+fun j => 15 * ↑(j + 3).factorial * √(21 / 40) ^ j
+def ThermalLight.Blend.factor : {n : ℕ} → Blend n → ℕ → ℝ :=
+fun {n} b j => ∑ i, b.w i * b.t i ^ j
+def ThermalLight.Blend.spread : {n : ℕ} → Blend n → ℝ :=
+fun {n} b => b.factor 4 - 1
+def ThermalLight.observed : {n : ℕ} → Blend n → Finset ℕ → Set ℂ :=
+fun {n} b s => (fun k => b.moment (2 * k + 1)) '' ↑s
+ThermalLight.finite_odd_bound (H : OddZetaIndependence) {n : ℕ} (b : Blend n) (s : Finset ℕ)
+  (h : ∀ k ∈ s, IsAlgebraic ℚ (b.moment (2 * k + 1))) : s.card ≤ 2 * (n + 1) - 2
+ThermalLight.independent_subset (H : OddZetaIndependence) {n : ℕ} (b : Blend n) (s : Finset ℕ) :
+  ∃ I ⊆ observed b s, AlgebraicIndepOn ℚ id I ∧ ↑s.card ≤ ↑2 * ↑n + I.encard
+ThermalLight.two_source_fifth (H : OddZetaIndependence) (b : Blend 1) (h1 : IsAlgebraic ℚ (b.moment 1))
+  (h3 : IsAlgebraic ℚ (b.moment 3)) : Transcendental ℚ (b.moment 5)
+ThermalLight.exact_pair : ∃ m, m.moment 1 = 4 / 5 ∧ m.moment 3 = 2
+ThermalLight.sharp_pair (H : OddZetaIndependence) :
+  ∃ m, m.moment 1 = 4 / 5 ∧ m.moment 3 = 2 ∧ Transcendental ℚ (m.moment 5)
+ThermalLight.hidden_hot_source {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq κ] (V : Matrix κ ι ℝ)
+  (W : Matrix ι κ ℝ) (inv : V * W = 1) (w : ι → ℝ) (hw : ∀ (i : ι), 0 < w i) (v : ℝ → κ → ℝ)
+  (hv : ∀ r ≥ 1, ∀ (k : κ), |v r k| ≤ r ^ 2) (B : ℝ) (hB : 0 ≤ B) (threshold : ℝ) :
+  ∃ R η w',
+    threshold < R ∧
+      1 ≤ R ∧ 0 < η ∧ (∀ (i : ι), 0 < w' i) ∧ V.mulVec w' + η • v R = V.mulVec w ∧ ∀ (j : ℕ), 3 ≤ j → B < η * R ^ j
+ThermalLight.Blend.fourth_moment {n : ℕ} (b : Blend n) : b.moment 4 = 441 / 200 * ↑(1 + b.spread)
+ThermalLight.Blend.spread_eq {n : ℕ} (b : Blend n) : b.spread = ∑ i, b.w i * (b.t i ^ 2 - 1) ^ 2
+ThermalLight.Blend.range_lower_bound {n : ℕ} (b : Blend n) {l u : ℝ} (hl : 0 < l)
+  (bounds : ∀ (i : Fin (n + 1)), l ≤ b.t i ∧ b.t i ≤ u) : √(1 + b.spread) + √b.spread ≤ u / l
+ThermalLight.attainability (n : ℕ) (s : Finset ℕ) (hs : s.card = 2 * n) :
+  ∃ (b : Blend n), Function.Injective b.t ∧ ∀ k ∈ s, ∃ (q : ℚ), b.moment (2 * k + 1) = ↑q
+ThermalLight.saturation (H : OddZetaIndependence) {n : ℕ} (b : Blend n) (s : Finset ℕ) (hs : s.card = 2 * n)
+  (ha : ∀ k ∈ s, IsAlgebraic ℚ (b.moment (2 * k + 1))) :
+  AlgebraicIndependent ℚ fun (k : { k : ℕ // k ∉ s }) => b.moment (2 * ↑k + 1)
+ThermalLight.sharp_selection (H : OddZetaIndependence) (n : ℕ) (s : Finset ℕ) (hs : s.card = 2 * n) :
+  ∃ (b : Blend n),
+    Function.Injective b.t ∧
+      (∀ k ∈ s, ∃ (q : ℚ), b.moment (2 * k + 1) = ↑q) ∧
+        AlgebraicIndependent ℚ fun (k : { k : ℕ // k ∉ s }) => b.moment (2 * ↑k + 1)
+@[reducible] def ThermalLight.Temp : Set ℝ :=
+Set.Ioi 0
+@[reducible] def ThermalLight.Weight : Type :=
+BoundedContinuousFunction ↑Temp ℝ
+def ThermalLight.power : ℕ → ↑Temp → ℝ :=
+fun (k : ℕ) (t : ↑Temp) => ↑t ^ k
+def ThermalLight.order : ℕ → ℕ :=
+fun (n : ℕ) => if n = 0 then 1 else n + 2
+ThermalLight.order_range (j : ℕ) : (∃ (n : ℕ), order n = j) ↔ j ≠ 0 ∧ j ≠ 2
+def ThermalLight.thermalCoeff : ℕ → ℝ :=
+fun (j : ℕ) => (Blend.scale j * ∑' (i : ℕ), 1 / ↑i ^ (j + 4)) / Real.pi ^ (j + 4)
+ThermalLight.coeff_complex (j : ℕ) : ↑(thermalCoeff j) = ↑(Blend.scale j) * riemannZeta ↑(j + 4) / ↑Real.pi ^ (j + 4)
+ThermalLight.coeff_zero : thermalCoeff 0 = 1
+ThermalLight.coeff_two : thermalCoeff 2 = 1
+def ThermalLight.energyMoment : MeasureTheory.Measure ↑Temp → Weight → ℕ → ℝ :=
+fun (μ : MeasureTheory.Measure ↑Temp) (w : Weight) (j : ℕ) => thermalCoeff j * ∫ (t : ↑Temp), power j t * w t ∂μ
+structure ThermalLight.Band : Type
+number of parameters: 0
+fields:
+  ThermalLight.Band.a : ℝ
+  ThermalLight.Band.b : ℝ
+  ThermalLight.Band.pos : 0 < self.a
+  ThermalLight.Band.lt : self.a < self.b
+constructor:
+  ThermalLight.Band.mk (a b : ℝ) (pos : 0 < a) (lt : a < b) : Band
+def ThermalLight.Band.kernel : ℝ → ℝ :=
+fun (u : ℝ) => u ^ 3 / (Real.exp u - 1)
+ThermalLight.Band.read_eq (B : Band) {y : ℝ} (hy : 0 < y) : B.read y = ∫ (u : ℝ) in B.a * y..B.b * y, Band.kernel u
+def ThermalLight.reading : Band → ↑Temp → ℝ :=
+fun (B : Band) (t : ↑Temp) => B.read (↑t)⁻¹
+def ThermalLight.bandEnergy : MeasureTheory.Measure ↑Temp → Weight → Band → ℝ :=
+fun (μ : MeasureTheory.Measure ↑Temp) (w : Weight) (B : Band) => 15 / Real.pi ^ 4 * ∫ (t : ↑Temp), reading B t * w t ∂μ
+def ThermalLight.Preserves : {ι : Type} → MeasureTheory.Measure ↑Temp → (ι → Band) → ℝ → Weight → Prop :=
+fun {ι : Type} (μ : MeasureTheory.Measure ↑Temp) (B : ι → Band) (ε : ℝ) (w : Weight) =>
+  (∀ (t : ↑Temp), 0 < w t ∧ |w t - 1| < ε) ∧
+    energyMoment μ w 0 = 1 ∧ energyMoment μ w 2 = 1 ∧ ∀ (i : ι), bandEnergy μ w (B i) = bandEnergy μ 1 (B i)
+ThermalLight.infinite_support {ι : Type} [Fintype ι] {μ : MeasureTheory.Measure ↑Temp}
+  [MeasureTheory.IsProbabilityMeasure μ] (hs : μ.support.Infinite)
+  (hm : ∀ (k : ℕ), MeasureTheory.Integrable (power k) μ) (hr : ∫ (t : ↑Temp), power 2 t ∂μ = 1) (B : ι → Band) {ε : ℝ}
+  (he : 0 < ε) :
+  ∃ (u : Weight) (v : Weight),
+    Preserves μ B ε u ∧
+      Preserves μ B ε v ∧
+        (∀ (j : ℕ), ∃ (q : ℚ), energyMoment μ u j = ↑q) ∧
+          AlgebraicIndependent ℚ fun (n : ℕ) => energyMoment μ v (order n)
+def ThermalLight.radiance : ℝ → ↑Temp → ℝ :=
+fun (x : ℝ) (t : ↑Temp) => 15 / Real.pi ^ 4 * (Band.kernel (x / ↑t) / ↑t)
+def ThermalLight.spectrum : MeasureTheory.Measure ↑Temp → Weight → ℝ → ℝ :=
+fun (μ : MeasureTheory.Measure ↑Temp) (w : Weight) (x : ℝ) => ∫ (t : ↑Temp), radiance x t * w t ∂μ
+ThermalLight.spectrum_close {ι : Type} {μ : MeasureTheory.Measure ↑Temp} {B : ι → Band} {ε : ℝ} {w : Weight}
+  [MeasureTheory.IsProbabilityMeasure μ] (hw : Preserves μ B ε w) {x : ℝ} (hx : 0 < x) :
+  |ThermalLight.spectrum μ w x - ThermalLight.spectrum μ 1 x| < ε * ThermalLight.spectrum μ 1 x

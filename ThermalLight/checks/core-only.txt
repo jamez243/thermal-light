@@ -1,0 +1,22 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+ℹ [3306/3400] Replayed ThermalLight.Finite
+info: ThermalLight/Finite.lean:237:0: 'ThermalLight.finite_odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight/Finite.lean:238:0: 'ThermalLight.two_source_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8939/8940] Replayed ThermalLight
+info: ThermalLight.lean:80:0: 'ThermalLight.parameter_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:81:0: 'ThermalLight.Blend.count_of_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:82:0: 'ThermalLight.finite_odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:83:0: 'ThermalLight.independent_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:84:0: 'ThermalLight.two_source_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:85:0: 'ThermalLight.exact_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:86:0: 'ThermalLight.sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:87:0: 'ThermalLight.hidden_hot_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:88:0: 'ThermalLight.Blend.range_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:89:0: 'ThermalLight.Blend.fourth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:90:0: 'ThermalLight.attainability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:91:0: 'ThermalLight.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:92:0: 'ThermalLight.sharp_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:93:0: 'ThermalLight.infinite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalLight.lean:94:0: 'ThermalLight.spectrum_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8940 jobs).
+Core-only run complete. Odd-zeta independence remains a hypothesis in this run.

@@ -1,0 +1,12 @@
+replaying ThermalLight
+replaying ThermalLight.Zeros
+replaying ThermalLight.Response
+replaying ThermalLight.Rank
+replaying ThermalLight.Physical
+replaying ThermalLight.Interpolation
+replaying ThermalLight.Infinite
+replaying ThermalLight.Hidden
+replaying ThermalLight.Finite
+replaying ThermalLight.Band
+replaying ThermalLight.Attain
+Exit code 0
