@@ -4,6 +4,8 @@
 
 [Explore the interactive example](https://jamez243.github.io/thermal-light/) · [Inspect the Lean statement](ThermalLight/ThermalLight/Infinite.lean#L123) · [Join the open review](https://github.com/jamez243/thermal-light/issues/1)
 
+[![The interactive example: two spectra that match in bands A and B but differ in a faint hot peak, with a slider for the hot source](docs/slider.png)](https://jamez243.github.io/thermal-light/#example)
+
 **Research draft · 17 December 2026.** The mathematical statements have been checked locally in Lean 4.34.1. Independent human review is welcome. Priority and applicability to real instruments remain open.
 
 ## What the theorem says
